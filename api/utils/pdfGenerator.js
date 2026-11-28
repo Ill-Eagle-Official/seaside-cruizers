@@ -184,7 +184,7 @@ Your entry number is: ${String(entryNumber).padStart(3, '0')}
 Please find attached your personalized dash sheet. Print this out and display it on your vehicle's dashboard during the event.
 
 Event Details:
-📅 June 19-21, 2026
+📅 June 18th - 20th, 2027
 📍 Parksville – Qualicum Beach
 
 We look forward to seeing you and your vehicle at the show!
@@ -202,7 +202,7 @@ Seaside Cruizers Team`,
   <p>Please find attached your personalized <strong>dash sheet</strong>. Print this out and display it on your vehicle's dashboard during the event.</p>
   <div style="background-color: #e8f4f8; padding: 15px; border-left: 4px solid #3498db; margin: 20px 0;">
     <h3 style="margin-top: 0; color: #2c3e50;">Event Details</h3>
-    <p style="margin: 5px 0;">📅 <strong>Date:</strong> June 19-21, 2026</p>
+    <p style="margin: 5px 0;">📅 <strong>Date:</strong> June 18th - 20th, 2027</p>
     <p style="margin: 5px 0;">📍 <strong>Location:</strong> Parksville – Qualicum Beach</p>
   </div>
   <p>We look forward to seeing you and your vehicle at the show!</p>

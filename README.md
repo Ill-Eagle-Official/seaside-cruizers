@@ -283,6 +283,6 @@ ISC
 ---
 
 **Event**: Seaside Cruizers Father's Day Show and Shine  
-**Date**: June 19-21, 2026  
+**Date**: June 18th - 20th, 2027  
 **Location**: Parksville – Qualicum Beach, BC
 
