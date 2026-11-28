@@ -110,6 +110,13 @@ function closeRegistration() {
 
 if (REGISTRATION_CLOSED) {
   closeRegistration();
+} else {
+  fetch('/api/check-registration-availability')
+    .then((response) => response.json())
+    .then((data) => {
+      if (data && data.available === false) closeRegistration();
+    })
+    .catch(() => {});
 }
 
 // Handle form submission and Stripe Checkout

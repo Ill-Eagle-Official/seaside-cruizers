@@ -26,6 +26,41 @@ let auth = null;
   }
 })();
 
+function registrationMax() {
+  const parsed = parseInt(process.env.REGISTRATION_MAX_LIMIT || '500', 10);
+  return Number.isFinite(parsed) && parsed > 0 ? parsed : 500;
+}
+
+// Helper: Check if the show still has an open entrant spot (default 500)
+async function isRegistrationAvailable() {
+  if (!sheets || !auth) {
+    return true;
+  }
+
+  try {
+    const authClient = await auth.getClient();
+    const accessToken = await authClient.getAccessToken();
+
+    const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${process.env.GOOGLE_SHEETS_ID}/values/Sheet1!A:A`, {
+      method: 'GET',
+      headers: {
+        'Authorization': `Bearer ${accessToken.token}`,
+      }
+    });
+
+    if (!response.ok) {
+      return true;
+    }
+
+    const data = await response.json();
+    const currentCount = !data.values || data.values.length <= 1 ? 0 : data.values.length - 1;
+    return currentCount < registrationMax();
+  } catch (err) {
+    console.error('Error checking registration availability:', err);
+    return true;
+  }
+}
+
 // Helper: Check if Poker Run is available
 async function isPokerRunAvailable() {
   const maxLimit = parseInt(process.env.POKER_RUN_MAX_LIMIT || '100', 10);
@@ -85,7 +120,7 @@ export default async function handler(req, res) {
   try {
     const data = req.body;
 
-    if (process.env.REGISTRATION_CLOSED === 'true') {
+    if (process.env.REGISTRATION_CLOSED === 'true' || !(await isRegistrationAvailable())) {
       return res.status(400).json({
         error: 'Registration is closed. The event is full.',
         registrationClosed: true

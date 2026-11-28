@@ -60,6 +60,9 @@ GOOGLE_PRIVATE_KEY="-----BEGIN PRIVATE KEY-----\n..."
 
 # Poker Run Limit (optional - defaults to 100 if not set)
 POKER_RUN_MAX_LIMIT=50
+
+# Registration cap (optional - defaults to 500 entrants)
+REGISTRATION_MAX_LIMIT=500
 ```
 
 ## Quick Start

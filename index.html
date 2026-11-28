@@ -31,7 +31,7 @@
         const REGISTRATION_CLOSED = true; // Set to false to re-open registrations
         const registerBtn = document.getElementById('registerBtn');
 
-        if (REGISTRATION_CLOSED) {
+        function closeRegisterButton() {
           registerBtn.classList.add('is-closed');
           registerBtn.textContent = 'Registration Closed — Event is Full';
           registerBtn.href = '#';
@@ -40,6 +40,18 @@
             return false;
           };
         }
+
+        if (REGISTRATION_CLOSED) {
+          closeRegisterButton();
+          return;
+        }
+
+        fetch('/api/check-registration-availability')
+          .then(function (response) { return response.json(); })
+          .then(function (data) {
+            if (data && data.available === false) closeRegisterButton();
+          })
+          .catch(function () {});
       })();
     </script>
 
