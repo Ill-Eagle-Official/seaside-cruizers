@@ -77,7 +77,7 @@ async function checkPokerRunAvailability() {
       const pokerRunFieldset = pokerRun.closest('fieldset');
       const description = pokerRunFieldset ? pokerRunFieldset.querySelector('p') : null;
       if (description) {
-        description.innerHTML = `The Poker Run is a fun driving event where participants collect cards at various checkpoints to make the best poker hand! <strong style="color: #f39c12;">Only ${data.remaining} spot${data.remaining === 1 ? '' : 's'} remaining!</strong>`;
+        description.innerHTML = `The Poker Run is a drive with stops along the route. At each stop you draw a playing card. At the end, the best poker hand wins. <strong style="color: #f39c12;">Only ${data.remaining} spot${data.remaining === 1 ? '' : 's'} remaining!</strong>`;
       }
     }
   } catch (err) {
