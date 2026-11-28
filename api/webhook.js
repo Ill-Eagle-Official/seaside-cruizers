@@ -52,12 +52,53 @@ console.log('- GOOGLE_SERVICE_ACCOUNT_EMAIL:', process.env.GOOGLE_SERVICE_ACCOUN
 console.log('- GOOGLE_PRIVATE_KEY:', process.env.GOOGLE_PRIVATE_KEY ? '✅ Set' : '❌ Missing');
 console.log('- GOOGLE_SHEETS_ID:', process.env.GOOGLE_SHEETS_ID ? '✅ Set' : '❌ Missing');
 
+function escapeHtml(value) {
+  return String(value ?? '')
+    .replace(/&/g, '&amp;')
+    .replace(/</g, '&lt;')
+    .replace(/>/g, '&gt;')
+    .replace(/"/g, '&quot;');
+}
+
+// Link that opens the admin form with this registration already filled in.
+function buildAdminDashsheetUrl(data, entryNumber, pokerRunNumber) {
+  const origin = typeof data.origin === 'string' ? data.origin.trim().replace(/\/$/, '') : '';
+  if (!origin.startsWith('http://') && !origin.startsWith('https://')) return null;
+
+  const params = new URLSearchParams();
+  const fields = {
+    firstName: data.firstName,
+    lastName: data.lastName,
+    email: data.email,
+    year: data.year,
+    make: data.make,
+    model: data.model,
+    country: data.country,
+    city: data.city,
+    province: data.province,
+    entryNumber
+  };
+  for (const [key, value] of Object.entries(fields)) {
+    if (value === undefined || value === null) continue;
+    const text = String(value).trim();
+    if (text) params.set(key, text);
+  }
+  if (pokerRunNumber) params.set('pokerRunNumber', String(pokerRunNumber));
+
+  return `${origin}/admin-dashsheet.html?${params.toString()}`;
+}
+
 // Helper: format registration email
-function formatEmail(data, session) {
+function formatEmail(data, session, entryNumber, pokerRunNumber) {
   const pokerRun = data.pokerRun === 'true' || data.pokerRun === true;
-  return {
-    subject: 'New Seaside Cruizers Car Show Registration',
-    text: `Personal Information:
+  const dashsheetUrl = buildAdminDashsheetUrl(data, entryNumber, pokerRunNumber);
+  const dashsheetText = dashsheetUrl
+    ? `\nCorrect this registration and resend the dash sheet:\n${dashsheetUrl}\n`
+    : '';
+  const dashsheetHtml = dashsheetUrl
+    ? `<p><a href="${escapeHtml(dashsheetUrl)}">Correct this registration and resend the dash sheet</a></p>`
+    : '';
+  const body = `Personal Information:
   • Name: ${data.firstName} ${data.lastName}
   • Email: ${data.email}
   • Phone: ${data.phone || ''}
@@ -79,7 +120,12 @@ Payment Details:
   • Payment Transaction ID: ${session.payment_intent}
 
 Date/Time of Registration: ${new Date().toLocaleString('en-US', { timeZone: 'America/Los_Angeles' })} (PST)
-`
+${dashsheetText}`;
+
+  return {
+    subject: 'New Seaside Cruizers Car Show Registration',
+    text: body,
+    html: `<pre style="font-family: Arial, sans-serif; white-space: pre-wrap;">${escapeHtml(body)}</pre>${dashsheetHtml}`
   };
 }
 
@@ -322,40 +368,6 @@ export default async function handler(req, res) {
       console.log('Assigned Poker Run number:', pokerRunNumber);
     }
     
-    // Run email, Google Sheets, and PDF operations
-    const promises = [];
-    
-    // Send admin notification email
-    try {
-      const email = formatEmail(data, session);
-      const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER || getFromEmail();
-      console.log('Attempting to send admin email to:', adminEmail);
-      const fromName = getFromName();
-      const fromEmail = getFromEmail();
-      const replyTo = getReplyTo();
-      const domain = fromEmail.split('@')[1];
-      const messageId = `<admin-notification-${Date.now()}@${domain}>`;
-      const emailPromise = transporter.sendMail({
-        from: `"${fromName}" <${fromEmail}>`,
-        to: adminEmail, // admin/club email
-        replyTo: replyTo,
-        subject: email.subject,
-        text: email.text,
-        headers: {
-          'Message-ID': messageId,
-          'X-Mailer': 'Seaside Cruizers Registration System',
-        },
-      }).then(() => {
-        console.log('Admin email sent successfully');
-      }).catch((err) => {
-        console.error('Admin email failed:', err.message);
-        throw err;
-      });
-      promises.push(emailPromise);
-    } catch (err) {
-      console.error('Failed to prepare admin email:', err);
-    }
-    
     // Add to Google Sheets and get the actual entry number that was used
     // The returned rowNumber should match entryNumber, but we use it to verify
     console.log('Attempting to add to Google Sheets with entry number:', entryNumber, 'Poker Run number:', pokerRunNumber);
@@ -369,9 +381,33 @@ export default async function handler(req, res) {
       console.warn('Google Sheets did not return row number, using calculated entry number:', entryNumber);
     }
     console.log('Final entry number:', entryNumber);
-    
-    // Wait for email to complete
-    await Promise.allSettled(promises);
+
+    // Send the club copy after the entry number is final, so the form link matches the sheet.
+    try {
+      const email = formatEmail(data, session, entryNumber, pokerRunNumber);
+      const adminEmail = process.env.ADMIN_EMAIL || process.env.GMAIL_USER || getFromEmail();
+      console.log('Attempting to send admin email to:', adminEmail);
+      const fromName = getFromName();
+      const fromEmail = getFromEmail();
+      const replyTo = getReplyTo();
+      const domain = fromEmail.split('@')[1];
+      const messageId = `<admin-notification-${Date.now()}@${domain}>`;
+      await transporter.sendMail({
+        from: `"${fromName}" <${fromEmail}>`,
+        to: adminEmail,
+        replyTo: replyTo,
+        subject: email.subject,
+        text: email.text,
+        html: email.html,
+        headers: {
+          'Message-ID': messageId,
+          'X-Mailer': 'Seaside Cruizers Registration System',
+        },
+      });
+      console.log('Admin email sent successfully');
+    } catch (err) {
+      console.error('Failed to send admin email:', err.message || err);
+    }
     
     // Generate and send dash sheet PDF to participant
     try {

@@ -18,6 +18,12 @@
     <p class="admin-lead">For club use only. Enter the person’s registration details as they should appear on the
       dash sheet. The PDF will be emailed to the address you enter.</p>
 
+    <div id="prefillNotice" class="admin-notice hidden" role="status">
+      <strong>Opened from a registration email.</strong>
+      These details are filled in from that registration. Correct anything that is wrong, including the email
+      address, then send the dash sheet.
+    </div>
+
     <div id="offlineNotice" class="admin-notice hidden" role="alert">
       <strong>This page is not opened from the website.</strong>
       Paste your full car show website address below (for example <code>https://yoursite.vercel.app</code>), then fill
@@ -357,6 +363,68 @@
       countrySelect.addEventListener('change', syncRegionFields);
       syncMakeField();
       syncRegionFields();
+
+      function optionByValue(select, value) {
+        const wanted = String(value || '').trim().toLowerCase();
+        if (!wanted) return null;
+        return Array.from(select.options).find(function (option) {
+          return option.value && option.value.toLowerCase() === wanted;
+        }) || null;
+      }
+
+      function applyRegistrationLink() {
+        const params = new URLSearchParams(window.location.search);
+        const firstName = params.get('firstName');
+        if (!firstName && !params.get('email') && !params.get('entryNumber')) return;
+
+        function fill(id, key) {
+          const value = params.get(key);
+          if (value) document.getElementById(id).value = value;
+        }
+
+        fill('firstName', 'firstName');
+        fill('lastName', 'lastName');
+        fill('email', 'email');
+        fill('year', 'year');
+        fill('model', 'model');
+        fill('city', 'city');
+
+        const entryNumber = params.get('entryNumber');
+        if (entryNumber && /^\d+$/.test(entryNumber) && Number(entryNumber) >= 1) {
+          document.getElementById('entryNumber').value = String(Number(entryNumber));
+        }
+        const pokerRunNumber = params.get('pokerRunNumber');
+        if (pokerRunNumber && /^\d+$/.test(pokerRunNumber) && Number(pokerRunNumber) >= 1) {
+          document.getElementById('pokerRunNumber').value = String(Number(pokerRunNumber));
+        }
+
+        const countryMatch = optionByValue(countrySelect, params.get('country'));
+        if (countryMatch) {
+          countrySelect.value = countryMatch.value;
+          syncRegionFields();
+          if (countryMatch.value === 'Other') {
+            customProvinceInput.value = params.get('province') || '';
+          } else {
+            const provinceMatch = optionByValue(provinceSelect, params.get('province'));
+            if (provinceMatch) provinceSelect.value = provinceMatch.value;
+          }
+        }
+
+        const makeValue = params.get('make') || '';
+        const makeMatch = optionByValue(makeSelect, makeValue);
+        if (makeMatch) {
+          makeSelect.value = makeMatch.value;
+          syncMakeField();
+        } else if (makeValue) {
+          makeSelect.value = 'Other';
+          syncMakeField();
+          customMakeInput.value = makeValue;
+        }
+
+        document.getElementById('prefillNotice').classList.remove('hidden');
+      }
+
+      applyRegistrationLink();
 
       function setLoading(loading) {
         submitBtn.disabled = loading;
