@@ -42,13 +42,13 @@
 
     header {
       display: grid;
-      grid-template-columns: 1.7in 1fr 1.7in;
+      grid-template-columns: 2.25in 1fr 2.25in;
       align-items: center;
       margin-bottom: 0.15in;
     }
 
     .logo {
-      width: 1.55in;
+      width: 2.15in;
       height: auto;
       justify-self: start;
     }
@@ -81,10 +81,12 @@
       line-height: 0.85;
       font-weight: 800;
       letter-spacing: 0.03em;
+      margin-right: -0.03em;
       color: #111;
     }
 
     .poker-slot {
+      width: 100%;
       min-height: 0.62in;
       display: flex;
       align-items: center;
@@ -94,17 +96,19 @@
 
     .poker-run-section {
       display: inline-flex;
-      align-items: baseline;
+      align-items: center;
+      justify-content: center;
       gap: 0.45rem;
       border: 2px solid #1b3a4b;
       border-radius: 999px;
-      padding: 0.08rem 0.85rem 0.12rem;
+      padding: 0.12rem 0.9rem;
     }
 
     .poker-run-label {
       font-size: 0.85rem;
       font-weight: 700;
       letter-spacing: 0.06em;
+      margin-right: -0.06em;
       text-transform: uppercase;
       color: #1b3a4b;
     }
@@ -160,7 +164,7 @@
     <header>
       <img src="seaside-cruizers.jpg" alt="Seaside Cruizers Logo" class="logo" />
       <div class="event-title">
-        <h1>Seaside Cruizers Father's Day Show and Shine</h1>
+        <h1>Seaside Cruizers<br>Father's Day Show and Shine</h1>
         <div class="event-info">June 18th - 20th, 2027 · Parksville – Qualicum Beach</div>
       </div>
     </header>
