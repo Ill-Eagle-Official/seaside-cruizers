@@ -67,6 +67,7 @@ label {
 
 input[type="text"],
 input[type="email"],
+input[type="tel"],
 input[type="number"],
 select {
   padding: 0.5rem;
@@ -212,4 +213,121 @@ label[for]::after {
   color: #e63946;
   margin-left: 0.2em;
   font-size: 0.9em;
+}
+
+.note {
+  margin: 0.6rem 0;
+  color: #666;
+  font-size: 0.9rem;
+  line-height: 1.45;
+}
+
+/* Landing and success pages share the registration card */
+main.landing,
+main.success-page {
+  max-width: 720px;
+  text-align: center;
+}
+
+main.landing .intro,
+main.success-page .lead {
+  color: #555;
+  font-size: 1.1rem;
+  margin-top: -1rem;
+}
+
+.info {
+  background: #ecf0f1;
+  border-radius: 8px;
+  padding: 1.25rem 1.5rem;
+  margin: 1.25rem 0;
+  text-align: left;
+}
+
+.info h2,
+.info h3 {
+  margin-top: 0;
+  color: #2c3e50;
+  text-align: center;
+}
+
+main.landing .info p {
+  margin: 0.45rem 0;
+  line-height: 1.45;
+}
+
+main.landing .included {
+  text-align: left;
+  max-width: 26rem;
+  margin: 0 auto;
+  padding-left: 1.2rem;
+}
+
+main.landing .included li {
+  margin: 0.4rem 0;
+}
+
+.btn {
+  display: inline-block;
+  background: #0077b6;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  padding: 0.8rem 2.2rem;
+  font-size: 1.1rem;
+  font-weight: 600;
+  margin: 0.5rem 0 1rem;
+  transition: background 0.2s;
+}
+
+.btn:hover,
+.btn:focus {
+  background: #023e8a;
+}
+
+.btn.is-closed {
+  background: #95a5a6;
+  cursor: not-allowed;
+  pointer-events: none;
+}
+
+.success-icon {
+  font-size: 4rem;
+  color: #1b7f4a;
+  margin: 0 0 0.5rem;
+  line-height: 1;
+}
+
+.email-notice {
+  background: #e8f4f8;
+  border-left: 4px solid #0077b6;
+  border-radius: 8px;
+  padding: 1rem 1.25rem;
+  margin: 1.25rem 0;
+  text-align: left;
+}
+
+.email-notice p,
+.email-notice ul {
+  margin: 0.6rem 0 0;
+}
+
+.email-notice p:first-child {
+  margin-top: 0;
+}
+
+.spam-warning {
+  background: #fff3cd;
+  border-left: 4px solid #ffc107;
+  border-radius: 4px;
+  padding: 0.75rem 1rem;
+  font-weight: bold;
+  color: #856404;
+}
+
+@media (max-width: 600px) {
+  main.landing,
+  main.success-page {
+    padding: 1.25rem 1rem;
+  }
 }

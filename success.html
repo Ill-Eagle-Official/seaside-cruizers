@@ -5,123 +5,27 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Registration Successful - Seaside Cruizers Car Show</title>
-  <style>
-    body {
-      font-family: Arial, sans-serif;
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 20px;
-      background-color: #f5f5f5;
-    }
-
-    .container {
-      background: white;
-      padding: 40px;
-      border-radius: 10px;
-      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.1);
-      text-align: center;
-    }
-
-    .logo {
-      max-width: 200px;
-      width: 100%;
-      height: auto;
-      margin: 0 auto 20px;
-      display: block;
-    }
-
-    h1 {
-      color: #2c3e50;
-      margin-bottom: 20px;
-    }
-
-    .success-icon {
-      font-size: 4rem;
-      color: #27ae60;
-      margin: 20px 0;
-    }
-
-    .info {
-      background-color: #ecf0f1;
-      padding: 20px;
-      border-radius: 5px;
-      margin: 20px 0;
-      text-align: left;
-    }
-
-    .info h2 {
-      margin-top: 0;
-      color: #2c3e50;
-    }
-
-    .info ul {
-      margin: 10px 0;
-      padding-left: 20px;
-    }
-
-    .info li {
-      margin: 8px 0;
-    }
-
-    .email-notice {
-      background-color: #e8f4f8;
-      border-left: 4px solid #3498db;
-      padding: 15px 20px;
-      margin: 20px 0;
-      text-align: left;
-    }
-
-    .email-notice strong {
-      color: #2c3e50;
-    }
-
-    .btn {
-      display: inline-block;
-      background-color: #3498db;
-      color: white;
-      padding: 15px 30px;
-      text-decoration: none;
-      border-radius: 5px;
-      font-size: 18px;
-      margin: 20px 0;
-      transition: background-color 0.3s;
-    }
-
-    .btn:hover {
-      background-color: #2980b9;
-    }
-
-    @media (max-width: 600px) {
-      .logo {
-        max-width: 150px;
-      }
-
-      .container {
-        padding: 20px;
-      }
-    }
-  </style>
+  <link rel="stylesheet" href="styles.css">
 </head>
 
 <body>
-  <div class="container">
+  <main class="success-page">
     <img src="seaside-cruizers.jpg" alt="Seaside Cruizers Logo" class="logo">
     <div class="success-icon">✓</div>
     <h1>Payment Processed Successfully!</h1>
-    <p style="font-size: 1.1em; color: #555;">Thank you, <strong id="userFirstName"></strong>! Your registration has
+    <p class="lead">Thank you, <strong id="userFirstName"></strong>! Your registration has
       been confirmed.</p>
 
     <div class="email-notice">
-      <p style="margin: 0;"><strong>📧 Check Your Email</strong></p>
-      <p style="margin: 10px 0 0 0;">A confirmation email with your personalized dash sheet has been sent to your email
+      <p><strong>📧 Check Your Email</strong></p>
+      <p>A confirmation email with your personalized dash sheet has been sent to your email
         address.</p>
-      <p
-        style="margin: 10px 0; padding: 10px; background-color: #fff3cd; border-left: 4px solid #ffc107; border-radius: 4px; font-weight: bold; color: #856404;">
+      <p class="spam-warning">
         ⚠️ <strong>Can't find the email?</strong> Please check your <strong>Spam</strong> or <strong>Junk</strong>
         folder. If you find it there, mark it as "Not Spam" to ensure future emails arrive in your inbox.
       </p>
-      <p style="margin: 10px 0 0 0;">The email contains:</p>
-      <ul style="margin: 10px 0;">
+      <p>The email contains:</p>
+      <ul>
         <li>Registration confirmation</li>
         <li>Your entry number</li>
         <li>Your personalized dash sheet PDF (print and display on your dashboard)</li>
@@ -139,7 +43,7 @@
     </div>
 
     <a href="/" class="btn">Return to Home Page</a>
-  </div>
+  </main>
 
   <script>
     // Get the firstName from URL parameters
