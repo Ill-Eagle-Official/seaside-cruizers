@@ -3,7 +3,7 @@ const REGISTRATION_CLOSED = true;
 
 // Pricing constants
 const BASE_FEE = 30;
-const POKER_RUN_PRICE = 5;
+const POKER_RUN_PRICE = 20;
 
 // DOM elements
 const pokerRun = document.getElementById('pokerRun');
@@ -61,7 +61,7 @@ async function checkPokerRunAvailability() {
       if (label) {
         label.style.color = '#999';
         label.style.cursor = 'not-allowed';
-        label.innerHTML = 'Join the Poker Run (+$5) <span style="color: #e74c3c; font-weight: bold;">(FULL)</span>';
+        label.innerHTML = `Join the Poker Run (+$${POKER_RUN_PRICE}) <span style="color: #e74c3c; font-weight: bold;">(FULL)</span>`;
       }
       
       // Update the description (find the p tag after the checkbox)

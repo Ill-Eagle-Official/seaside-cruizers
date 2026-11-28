@@ -34,7 +34,7 @@ This will automatically format the row number with leading zeros.
 - **Column I**: Club Name
 - **Column J**: Poker Run (Yes/No)
 - **Column K**: Base Fee ($30)
-- **Column L**: Poker Run Fee ($5 or $0)
+- **Column L**: Poker Run Fee ($20 or $0)
 - **Column M**: Total Paid
 - **Column N**: Payment Intent ID
 - **Column O**: Entry Number (formatted as 001, 002, etc.) ⚠️ **Format as Text**

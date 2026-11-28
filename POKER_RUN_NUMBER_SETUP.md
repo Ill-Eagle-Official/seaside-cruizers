@@ -72,7 +72,7 @@ Your Google Sheet now has these columns:
 - **Column I**: Club Name
 - **Column J**: Poker Run (Yes/No)
 - **Column K**: Base Fee ($30)
-- **Column L**: Poker Run Fee ($5 or $0)
+- **Column L**: Poker Run Fee ($20 or $0)
 - **Column M**: Total Paid
 - **Column N**: Payment Intent ID
 - **Column O**: Entry Number (001, 002, etc.) ⚠️ **Format as Text**

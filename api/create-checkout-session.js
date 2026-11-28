@@ -73,7 +73,7 @@ async function isPokerRunAvailable() {
 // Helper: calculate total amount
 function calculateAmount(data) {
   let total = 30; // base fee
-  if (data.pokerRun) total += 5; // poker run additional fee
+  if (data.pokerRun) total += 20; // poker run additional fee
   return total * 100; // Stripe expects cents
 }
 

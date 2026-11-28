@@ -73,7 +73,7 @@ Additional Events:
 
 Payment Details:
   • Base Registration: $30.00
-  • Poker Run: $${pokerRun ? '5.00' : '0.00'}
+  • Poker Run: $${pokerRun ? '20.00' : '0.00'}
   • Total Charged: $${(session.amount_total / 100).toFixed(2)}
   • Payment Transaction ID: ${session.payment_intent}
 
@@ -186,7 +186,7 @@ async function addToGoogleSheets(data, session, entryNumber, pokerRunNumber = nu
       data.clubName || 'None',
       pokerRun ? 'Yes' : 'No',
       30, // Base fee
-      pokerRun ? 5 : 0, // Poker run price
+      pokerRun ? 20 : 0, // Poker run price
       (session.amount_total / 100).toFixed(2), // Total paid
       session.payment_intent, // Payment ID
       String(entryNumber).padStart(3, '0'), // Entry Number (formatted as 001, 002, etc.) - Column O should be formatted as Text in Google Sheets

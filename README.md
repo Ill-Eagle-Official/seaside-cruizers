@@ -213,7 +213,7 @@ Template placeholders:
 - `{{city}}`, `{{province}}` - Location
 
 ### Change Pricing
-Update the base fee and Poker Run add-on in `registration.html`, `main.js`, and `api/create-checkout-session.js` so amounts stay in sync.
+Update the base fee and Poker Run add-on in `registration.html`, `main.js`, `api/create-checkout-session.js`, and `api/webhook.js` so the charge, confirmation email, and spreadsheet stay in sync.
 
 ## Costs
 
