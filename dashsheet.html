@@ -18,120 +18,139 @@
 
     html,
     body {
-      width: 100%;
-      height: 100%;
+      width: 11in;
+      height: 8.5in;
       overflow: hidden;
     }
 
     body {
-      font-family: "Arial", sans-serif;
+      font-family: Arial, Helvetica, sans-serif;
       text-align: center;
-      color: #000;
-      margin: 0;
-      padding: 0;
-      width: 100vw;
-      height: 100vh;
+      color: #111;
+      background: #fff;
+      padding: 0.28in;
     }
 
     .container {
-      border: 3px solid #000;
-      padding: 1.5rem 2rem;
-      border-radius: 12px;
+      border: 5px solid #1b3a4b;
       width: 100%;
       height: 100%;
       display: flex;
       flex-direction: column;
-      justify-content: space-between;
+      padding: 0.38in 0.48in 0;
     }
 
     header {
-      display: flex;
+      display: grid;
+      grid-template-columns: 1.7in 1fr 1.7in;
       align-items: center;
-      justify-content: center;
-      position: relative;
-      margin-bottom: 1rem;
+      margin-bottom: 0.15in;
     }
 
     .logo {
-      position: absolute;
-      left: 0;
-      top: 0;
-      width: 200px;
+      width: 1.55in;
       height: auto;
-    }
-
-    .event-title {
-      flex: 1;
+      justify-self: start;
     }
 
     .event-title h1 {
-      font-size: 2.2rem;
-      margin: 0.25rem 0;
-    }
-
-    .event-title h2 {
-      font-size: 1.8rem;
-      margin: 0.25rem 0;
-      font-weight: normal;
+      font-size: 1.55rem;
+      line-height: 1.15;
+      font-weight: 700;
+      color: #1b3a4b;
     }
 
     .event-info {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
+      margin-top: 0.28rem;
+      font-size: 1rem;
+      letter-spacing: 0.01em;
+      color: #333;
+    }
+
+    .sheet-main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      min-height: 0;
     }
 
     .entry-number {
-      font-size: 7rem;
-      font-weight: bold;
-      margin: 0.5rem 0;
+      font-size: 8.6rem;
+      line-height: 0.85;
+      font-weight: 800;
+      letter-spacing: 0.03em;
+      color: #111;
+    }
+
+    .poker-slot {
+      min-height: 0.62in;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.12in;
     }
 
     .poker-run-section {
-      margin: 1rem 0;
-      padding: 0.5rem;
+      display: inline-flex;
+      align-items: baseline;
+      gap: 0.45rem;
+      border: 2px solid #1b3a4b;
+      border-radius: 999px;
+      padding: 0.08rem 0.85rem 0.12rem;
     }
 
     .poker-run-label {
-      font-size: 1.2rem;
-      font-weight: bold;
-      margin-bottom: 0.25rem;
-      color: #2c3e50;
+      font-size: 0.85rem;
+      font-weight: 700;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      color: #1b3a4b;
     }
 
     .poker-run-number {
-      font-size: 3rem;
-      font-weight: bold;
-      color: #e74c3c;
-      margin: 0.25rem 0;
+      font-size: 1.45rem;
+      font-weight: 800;
+      color: #111;
     }
 
     .vehicle {
-      font-size: 2.2rem;
-      font-weight: bold;
-      margin: 0.25rem 0;
+      margin-top: 0.12in;
+      font-size: 1.85rem;
+      font-weight: 700;
+      line-height: 1.15;
     }
 
-    .owner {
-      font-size: 1.6rem;
-      margin: 0.25rem 0;
+    .who {
+      margin-top: 0.12rem;
+      font-size: 1.2rem;
+      color: #222;
     }
 
-    .location {
-      font-size: 1.4rem;
-      margin-bottom: 1rem;
+    .sheet-foot {
+      margin-top: 0.15in;
+      margin-left: -0.48in;
+      margin-right: -0.48in;
     }
 
     .vote {
-      font-size: 1.8rem;
-      font-weight: bold;
-      margin-top: 1rem;
+      background: #1b3a4b;
+      color: #fff;
+      font-size: 1.55rem;
+      font-weight: 800;
+      letter-spacing: 0.14em;
       text-transform: uppercase;
+      padding: 0.42rem 1rem;
     }
 
     footer {
-      font-size: 1rem;
-      margin-top: 1.5rem;
-      color: #444;
+      padding: 0.22rem 0.48in 0.28rem;
+      text-align: right;
+      font-size: 0.62rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #777;
     }
   </style>
 </head>
@@ -141,34 +160,31 @@
     <header>
       <img src="seaside-cruizers.jpg" alt="Seaside Cruizers Logo" class="logo" />
       <div class="event-title">
-        <h1>Seaside Cruizers Fathers Day</h1>
-        <h1>Show and Shine</h1>
-        <div class="event-info">
-          <div>June 18th - 20th, 2027</div>
-          <div>Parksville – Qualicum Beach</div>
-        </div>
+        <h1>Seaside Cruizers Father's Day Show and Shine</h1>
+        <div class="event-info">June 18th - 20th, 2027 · Parksville – Qualicum Beach</div>
       </div>
     </header>
 
-    <div class="entry-number">{{entryNumber}}</div>
+    <div class="sheet-main">
+      <div class="entry-number">{{entryNumber}}</div>
 
-    <!--POKER_RUN_SECTION_START-->
-    <div class="poker-run-section">
-      <div class="poker-run-label">Poker Run #</div>
-      <div class="poker-run-number">{{pokerRunNumber}}</div>
+      <div class="poker-slot">
+        <!--POKER_RUN_SECTION_START-->
+        <div class="poker-run-section">
+          <span class="poker-run-label">Poker Run</span>
+          <span class="poker-run-number">{{pokerRunNumber}}</span>
+        </div>
+        <!--POKER_RUN_SECTION_END-->
+      </div>
+
+      <div class="vehicle">{{year}} {{make}} {{model}}</div>
+      <div class="who">{{ownerName}} · {{city}}, {{province}}</div>
     </div>
-    <!--POKER_RUN_SECTION_END-->
 
-    <div class="vehicle">{{year}} {{make}} {{model}}</div>
-
-    <div class="owner">{{ownerName}}</div>
-    <div class="location">{{city}}, {{province}}</div>
-
-    <div class="vote">Vote For Me!</div>
-
-    <footer>
-      Powered by ILL EAGLE SOLUTIONS
-    </footer>
+    <div class="sheet-foot">
+      <div class="vote">Vote For Me!</div>
+      <footer>Powered by ILL EAGLE SOLUTIONS</footer>
+    </div>
   </div>
 </body>
 
