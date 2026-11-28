@@ -109,6 +109,9 @@ export function normalizeRegistrationData(data) {
     
     // Keep email lowercase (standard)
     email: data.email?.toLowerCase().trim(),
+
+    // Keep phone as entered, trimmed
+    phone: data.phone?.trim() || '',
     
     // Additional events - keep as boolean
     pokerRun: data.pokerRun

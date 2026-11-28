@@ -77,12 +77,13 @@ Your Google Sheet now has these columns:
 - **Column N**: Payment Intent ID
 - **Column O**: Entry Number (001, 002, etc.) ⚠️ **Format as Text**
 - **Column P**: Poker Run Number (001, 002, etc., or empty) ⚠️ **Format as Text**
+- **Column Q**: Phone number
 
 ## Tracking Poker Run Numbers
 
 ### Formula to Count Poker Run Registrations
 
-In any cell (e.g., Q1), you can use this formula to count how many Poker Run registrations you have:
+In any cell outside the registration columns (e.g., R1), you can use this formula to count how many Poker Run registrations you have:
 
 ```
 =COUNTIF(J:J, "Yes")
@@ -90,7 +91,7 @@ In any cell (e.g., Q1), you can use this formula to count how many Poker Run reg
 
 ### Formula to Get Next Available Poker Run Number
 
-In any cell (e.g., Q2), you can use this formula to see what the next Poker Run number will be:
+In any cell outside the registration columns (e.g., R2), you can use this formula to see what the next Poker Run number will be:
 
 ```
 =COUNTIF(J:J, "Yes") + 1

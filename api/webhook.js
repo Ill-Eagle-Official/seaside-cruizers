@@ -60,6 +60,7 @@ function formatEmail(data, session) {
     text: `Personal Information:
   • Name: ${data.firstName} ${data.lastName}
   • Email: ${data.email}
+  • Phone: ${data.phone || ''}
   • Address: ${data.country ? data.country + ', ' : ''}${data.province ? data.province + ', ' : ''}${data.city ? data.city + ', ' : ''}${data.postalCode ? data.postalCode : ''}
 
 Car Information:
@@ -190,7 +191,8 @@ async function addToGoogleSheets(data, session, entryNumber, pokerRunNumber = nu
       (session.amount_total / 100).toFixed(2), // Total paid
       session.payment_intent, // Payment ID
       String(entryNumber).padStart(3, '0'), // Entry Number (formatted as 001, 002, etc.) - Column O should be formatted as Text in Google Sheets
-      pokerRun && pokerRunNumber ? String(pokerRunNumber).padStart(3, '0') : '' // Poker Run Number (formatted as 001, 002, etc.) - Column P should be formatted as Text in Google Sheets
+      pokerRun && pokerRunNumber ? String(pokerRunNumber).padStart(3, '0') : '', // Poker Run Number (formatted as 001, 002, etc.) - Column P should be formatted as Text in Google Sheets
+      data.phone || '' // Phone — Column Q
     ];
 
     // Use a more compatible approach for the Google Sheets API
@@ -199,7 +201,7 @@ async function addToGoogleSheets(data, session, entryNumber, pokerRunNumber = nu
     // Use the raw fetch API approach to avoid Headers issues
     const accessToken = await authClient.getAccessToken();
     
-    const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${process.env.GOOGLE_SHEETS_ID}/values/Sheet1!A:P:append?valueInputOption=USER_ENTERED`, {
+    const response = await fetch(`https://sheets.googleapis.com/v4/spreadsheets/${process.env.GOOGLE_SHEETS_ID}/values/Sheet1!A:Q:append?valueInputOption=USER_ENTERED`, {
       method: 'POST',
       headers: {
         'Authorization': `Bearer ${accessToken.token}`,

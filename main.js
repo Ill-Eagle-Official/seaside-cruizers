@@ -147,6 +147,7 @@ form.addEventListener('submit', async function (e) {
     firstName: form.firstName.value.trim(),
     lastName: form.lastName.value.trim(),
     email: form.email.value.trim(),
+    phone: form.phone.value.trim(),
     country: form.country.value.trim(),
     province: form.province.value.trim(),
     city: form.city.value.trim(),

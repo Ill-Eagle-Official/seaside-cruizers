@@ -39,6 +39,9 @@ This will automatically format the row number with leading zeros.
 - **Column N**: Payment Intent ID
 - **Column O**: Entry Number (formatted as 001, 002, etc.) ⚠️ **Format as Text**
 - **Column P**: Poker Run Number (formatted as 001, 002, etc., or empty if not purchased) ⚠️ **Format as Text**
+- **Column Q**: Phone number
+
+Add a **Phone** header in Q1 before the next season’s registrations. Older rows can leave Q blank. Do not insert the phone column between existing columns; Poker Run counts read column J, and entry numbers stay in O and P.
 
 ## Manual Entry Instructions
 
