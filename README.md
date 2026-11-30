@@ -63,6 +63,9 @@ POKER_RUN_MAX_LIMIT=50
 
 # Registration cap (optional - defaults to 500 entrants)
 REGISTRATION_MAX_LIMIT=500
+
+# Close registration without a code change. Only the value true closes it.
+REGISTRATION_CLOSED=true
 ```
 
 ## Quick Start

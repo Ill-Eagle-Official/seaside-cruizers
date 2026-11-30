@@ -31,7 +31,6 @@
     <a href="/registration.html" class="btn" id="registerBtn">Register Now</a>
     <script>
       (function () {
-        const REGISTRATION_CLOSED = true; // Set to false to re-open registrations
         const registerBtn = document.getElementById('registerBtn');
 
         function closeRegisterButton() {
@@ -42,11 +41,6 @@
             e.preventDefault();
             return false;
           };
-        }
-
-        if (REGISTRATION_CLOSED) {
-          closeRegisterButton();
-          return;
         }
 
         fetch('/api/check-registration-availability')

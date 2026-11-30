@@ -47,6 +47,16 @@ export default async function handler(req, res) {
 
   const maxLimit = registrationMax();
 
+  if (process.env.REGISTRATION_CLOSED === 'true') {
+    return res.status(200).json({
+      available: false,
+      currentCount: null,
+      maxLimit,
+      remaining: 0,
+      message: 'Registration is closed.'
+    });
+  }
+
   if (!sheets || !auth) {
     return res.status(200).json({
       available: true,

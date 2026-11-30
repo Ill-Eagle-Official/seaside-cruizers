@@ -1,6 +1,3 @@
-// Set to false to re-open registrations
-const REGISTRATION_CLOSED = true;
-
 // Pricing constants
 const BASE_FEE = 30;
 const POKER_RUN_PRICE = 20;
@@ -108,16 +105,17 @@ function closeRegistration() {
   }
 }
 
-if (REGISTRATION_CLOSED) {
-  closeRegistration();
-} else {
-  fetch('/api/check-registration-availability')
-    .then((response) => response.json())
-    .then((data) => {
-      if (data && data.available === false) closeRegistration();
-    })
-    .catch(() => {});
-}
+let registrationClosed = false;
+
+fetch('/api/check-registration-availability')
+  .then((response) => response.json())
+  .then((data) => {
+    if (data && data.available === false) {
+      registrationClosed = true;
+      closeRegistration();
+    }
+  })
+  .catch(() => {});
 
 // Handle form submission and Stripe Checkout
 const form = document.getElementById('registrationForm');
@@ -129,7 +127,7 @@ const userFirstName = document.getElementById('userFirstName');
 form.addEventListener('submit', async function (e) {
   e.preventDefault();
 
-  if (REGISTRATION_CLOSED) {
+  if (registrationClosed) {
     return false;
   }
   
@@ -202,6 +200,7 @@ form.addEventListener('submit', async function (e) {
     
     if (!response.ok) {
       if (data.registrationClosed) {
+        registrationClosed = true;
         closeRegistration();
         return;
       }
