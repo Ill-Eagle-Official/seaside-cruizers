@@ -187,6 +187,8 @@ Event Details:
 📅 June 18th - 20th, 2027
 📍 Parksville – Qualicum Beach
 
+Poker Run Prizes: First $500, Second $300, Third $200
+
 We look forward to seeing you and your vehicle at the show!
 
 Best regards,
@@ -204,6 +206,7 @@ Seaside Cruizers Team`,
     <h3 style="margin-top: 0; color: #2c3e50;">Event Details</h3>
     <p style="margin: 5px 0;">📅 <strong>Date:</strong> June 18th - 20th, 2027</p>
     <p style="margin: 5px 0;">📍 <strong>Location:</strong> Parksville – Qualicum Beach</p>
+    <p style="margin: 5px 0;">🏆 <strong>Poker Run Prizes:</strong> First $500, Second $300, Third $200</p>
   </div>
   <p>We look forward to seeing you and your vehicle at the show!</p>
   <p style="margin-top: 30px;">Best regards,<br><strong>Seaside Cruizers Team</strong></p>

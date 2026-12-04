@@ -112,6 +112,7 @@ Car Information:
 
 Additional Events:
   • Poker Run: ${pokerRun ? 'Yes' : 'No'}
+  • Poker Run Prizes: First $500, Second $300, Third $200
 
 Payment Details:
   • Base Registration: $30.00
