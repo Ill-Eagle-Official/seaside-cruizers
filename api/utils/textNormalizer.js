@@ -81,6 +81,28 @@ export function toTitleCase(text) {
 }
 
 /**
+ * Turns a North American phone number into 250-555-0100.
+ * Strips spaces, dashes, dots, parentheses, and a leading +1 or 1.
+ * Anything that is not 10 digits after that is left trimmed, so an
+ * overseas number is not rewritten.
+ * @param {string} phone
+ * @returns {string}
+ */
+export function formatPhoneNumber(phone) {
+  if (!phone || typeof phone !== 'string') return '';
+
+  const trimmed = phone.trim();
+  let digits = trimmed.replace(/\D/g, '');
+  if (digits.length === 11 && digits.startsWith('1')) {
+    digits = digits.slice(1);
+  }
+
+  if (digits.length !== 10) return trimmed;
+
+  return `${digits.slice(0, 3)}-${digits.slice(3, 6)}-${digits.slice(6)}`;
+}
+
+/**
  * Normalizes registration data for consistent formatting
  * @param {Object} data - Raw registration data
  * @returns {Object} Normalized data
@@ -110,8 +132,7 @@ export function normalizeRegistrationData(data) {
     // Keep email lowercase (standard)
     email: data.email?.toLowerCase().trim(),
 
-    // Keep phone as entered, trimmed
-    phone: data.phone?.trim() || '',
+    phone: formatPhoneNumber(data.phone),
     
     // Additional events - keep as boolean
     pokerRun: data.pokerRun
